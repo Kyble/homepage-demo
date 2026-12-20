@@ -1,0 +1,9 @@
+# Limit the repository to the reviewed static site files.
+*
+!.gitignore
+!README.md
+!index.html
+!mark.svg
+!style.css
+!main.js
+!terrain.js
