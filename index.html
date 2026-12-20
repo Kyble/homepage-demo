@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="高喆 Zhe Gao · 复旦大学金融硕士在读。量化研究、市场微观结构与固定收益。Interactive portfolio and research notes."
+    />
+    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>高喆 Zhe Gao — Quantitative Research</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="terrain.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7M20 12H4" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.25 3.37.95.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.31 1.2-3.13-.12-.3-.52-1.48.11-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09.74.82 1.19 1.86 1.19 3.13 0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.06.79 2.15v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#research" data-en="Skip to research">跳到研究内容</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="高喆 Zhe Gao"
+          ><img src="mark.svg" width="39" height="32" alt="" />高喆</a
+        >
+        <nav id="nav">
+          <a href="#home" data-en="Home" aria-current="location">首页</a>
+          <a href="#research" data-en="Research">研究</a>
+          <a href="#experience" data-en="Experience">经历</a>
+          <a href="#about" data-en="About">关于</a>
+        </nav>
+        <div class="actions">
+          <button id="language" aria-label="English / 中文">
+            <span lang="zh-CN">中</span> <i>/</i> <span lang="en">EN</span>
+          </button>
+          <a
+            class="git"
+            href="https://github.com/Kyble"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub · Kyble"
+            ><svg><use href="#git" /></svg
+          ></a>
+          <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单 / Menu">
+            <b></b><b></b>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="scene">
+          <canvas
+            id="terrain"
+            width="1440"
+            height="880"
+            aria-label="三维山形插画，可左右拖动或使用方向键旋转。Interactive landscape. Drag or use arrow keys to rotate."
+            tabindex="0"
+          ></canvas>
+          <span class="peak" aria-hidden="true"><span id="peakLabel">01 / PRICE DISCOVERY</span></span>
+        </div>
+        <div class="wrap intro">
+          <div class="eyebrow">QUANTITATIVE RESEARCH</div>
+          <h1>Zhe Gao<span>.</span></h1>
+          <p
+            data-en="I study quantitative finance at Fudan University. I use trade and order book data to explore how markets discover prices."
+          >
+            我在复旦大学攻读金融硕士，研究量化投资。<br />我用逐笔成交和订单簿数据，追踪价格如何形成。
+          </p>
+          <div class="links">
+            <a class="primary" href="#research"
+              ><span data-en="Explore research">浏览研究</span><svg><use href="#down" /></svg
+            ></a>
+            <a class="secondary" href="#about"
+              ><span data-en="About me">关于我</span><svg><use href="#ne" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="wrap lower">
+          <div class="place">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" /></svg
+            >SHANGHAI, CN <i></i> <time id="clock">UTC+8</time>
+          </div>
+          <div class="controls">
+            <span class="hint" data-en="Drag to rotate">拖动旋转</span>
+            <button id="motion" aria-label="暂停 / Pause" class="round">
+              <svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" /></svg>
+            </button>
+            <button class="round" id="prev" aria-label="上一幅 / Previous">
+              <svg><use href="#next" /></svg>
+            </button>
+            <span class="count" aria-live="polite"><b id="figure">01</b> / 03</span>
+            <button class="round" id="nextFig" aria-label="下一幅 / Next">
+              <svg><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap chapter" id="research">
+        <div class="sectionTitle">
+          <div class="kicker">01 / SELECTED RESEARCH</div>
+          <h2 data-en="Selected research">研究选题</h2>
+        </div>
+        <div class="grid">
+          <article>
+            <div class="chart" id="plot0"></div>
+            <div class="tag">01 &nbsp; / &nbsp; PRICE DISCOVERY</div>
+            <h3 data-en="Who moves first, the ETF or its bonds?">债券和 ETF，谁先反映新信息？</h3>
+            <p
+              data-en="I align ETF prices with trades in the underlying corporate bonds to study where prices adjust first under stress."
+            >
+              把美国公司债 ETF 的分钟行情与场外债券成交对齐，观察市场压力上升时，哪边的价格先调整。
+            </p>
+            <button class="read" data-project="0">
+              <span data-en="Research note">研究笔记</span><svg><use href="#ne" /></svg>
+            </button>
+          </article>
+          <article>
+            <div class="chart" id="plot1"></div>
+            <div class="tag">02 &nbsp; / &nbsp; ORDER BOOK</div>
+            <h3 data-en="What happens before an order fills?">挂出一笔订单，多久能成交？</h3>
+            <p
+              data-en="I replay changes in queue position to distinguish a price touch from an actual fill."
+            >
+              从逐笔委托重建排队过程，比较撤单和部分成交的影响，区分价格触及与实际成交。
+            </p>
+            <button class="read" data-project="1">
+              <span data-en="Research note">研究笔记</span><svg><use href="#ne" /></svg>
+            </button>
+          </article>
+          <article>
+            <div class="chart" id="plot2"></div>
+            <div class="tag">03 &nbsp; / &nbsp; TERM STRUCTURE</div>
+            <h3 data-en="How does the yield curve shift?">利率变化，曲线会怎样移动？</h3>
+            <p
+              data-en="I compare government bond yields across maturities and test how a change in the time window affects the result."
+            >
+              跟踪不同期限国债的收益率，分辨曲线的平移和陡峭化，再检验观察窗口对结果的影响。
+            </p>
+            <button class="read" data-project="2">
+              <span data-en="Research note">研究笔记</span><svg><use href="#ne" /></svg>
+            </button>
+          </article>
+        </div>
+        <p class="note" data-en="The landscapes and charts are illustrations made with simulated data.">
+          山形与图表均为模拟数据绘制的示意图。
+        </p>
+      </section>
+      <section class="wrap chapter split" id="experience">
+        <div class="sectionTitle">
+          <div class="kicker">02 / EXPERIENCE</div>
+          <h2 data-en="Experience">研究经历</h2>
+        </div>
+        <div class="history">
+          <div>
+            <time>2026</time>
+            <div>
+              <h3 data-en="Market microstructure">市场微观结构</h3>
+              <p
+                data-en="I studied ETF market making and convertible bond order flow, with a focus on how execution affects a signal."
+              >
+                研究 ETF 做市与可转债高频因子，分析真实交易中的排队和成交对信号表现的影响。
+              </p>
+            </div>
+          </div>
+          <div>
+            <time>2026</time>
+            <div>
+              <h3 data-en="Commodity futures">商品期货</h3>
+              <p
+                data-en="I reproduced trend indicators and tested whether their rankings held up across commodities and out of sample."
+              >
+                复现趋势指标，将不同品种的信号转化为可比较的排名，再用样本外数据检验。
+              </p>
+            </div>
+          </div>
+          <div>
+            <time>2025–26</time>
+            <div>
+              <h3 data-en="Fixed income">固定收益</h3>
+              <p
+                data-en="I studied government bond spreads, the cash–futures basis and relative value across maturities."
+              >
+                从国债期限利差与期现基差入手，研究不同期限债券之间的相对价值。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap chapter split" id="about">
+        <div class="sectionTitle">
+          <div class="kicker">03 / ABOUT</div>
+          <h2 data-en="About me">关于我</h2>
+        </div>
+        <div class="bio">
+          <p
+            data-en="I’m Zhe Gao, a master’s student in quantitative investment at Fudan University’s School of Economics. I studied mathematical economics here as an undergraduate."
+          >
+            我是高喆，本科在复旦大学学习数理经济，现在就读于复旦大学经济学院金融硕士项目，方向是量化投资。
+          </p>
+          <p
+            data-en="I like to start with a single trade. What did the market know at that instant? I work backwards through the data to check what a model could actually have seen."
+          >
+            我喜欢从一笔交易开始问起。成交的那一刻，市场已经知道了什么？沿着时间戳往回看，常常能发现模型提前看见了哪些信息。
+          </p>
+          <div class="tools">Python · R · Stata · SQL · Git · Docker</div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© Zhe Gao</span
+      ><a href="https://github.com/Kyble/homepage-demo" target="_blank" rel="noopener noreferrer"
+        >GitHub <svg><use href="#ne" /></svg></a
+      ><a href="#home"><span data-en="Back to top">回到顶部</span> ↑</a>
+    </footer>
+    <dialog aria-labelledby="detailTitle">
+      <form method="dialog"><button class="round" aria-label="关闭 / Close" autofocus>×</button></form>
+      <div class="kicker" id="detailTag"></div>
+      <h2 id="detailTitle"></h2>
+      <div id="plot"></div>
+      <div class="range">
+        <label for="slider"></label><input id="slider" type="range" min="0" max="100" /><output
+          for="slider"
+        ></output>
+      </div>
+      <p class="note" data-en="Interactive illustration · Simulated data">交互示意 · 模拟数据</p>
+      <p id="detailText"></p>
+      <p id="detailText2"></p>
+    </dialog>
+  </body>
+</html>
